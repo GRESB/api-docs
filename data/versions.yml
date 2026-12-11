@@ -215,3 +215,7 @@
     - Removed `owned_entire_period` field from annual data.
     - Moved `ownership_from` & `ownership_to` from annual data fields to asset characteristics.
     - Added validation that prevents duplicate asset names within a single portfolio.
+- version: "2.09"
+  date: "2026-12-11"
+  changes:
+    - Added six embodied carbon fields to the asset characteristics, required for New Construction and Major Renovation projects. More info can be found [here](#asset-data-embodied-carbon).
