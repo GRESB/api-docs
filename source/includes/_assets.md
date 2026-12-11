@@ -12,6 +12,7 @@ both years.
   - asset characteristics (e.g. name, size, construction year, ownership, and property type)
   - location specifics (e.g. city, address, latitude)
   - building certifications and energy ratings
+  - embodied carbon of New Construction and Major Renovation projects
 
 **Annual data:**
 
@@ -29,6 +30,13 @@ In line with the data partner letter distributed earlier in December 2024, four
 new data points have been added to the asset dataset to assess the quality of 
 renewable energy procurement for the 2024 reporting year. These fields are subject 
 to validation starting from 2024. The validation logic applies only when an asset's `ncmr_status` is set to "Standing Investment" or, in cases of "New Construction" or "Major Renovation," when the period defined by `ncmr_from` and `ncmr_to` does not span the entire [calendar, fiscal] year. Refer to the example in the first GET method for clarity. Full definitions of these fields, along with their accepted string values, are available in the [Data Dictionary](#data-dictionary).
+</aside>
+
+<aside class="notice">
+The asset characteristics include six embodied carbon fields. They are required
+for assets whose `ncmr_status` in the most recent reporting year is
+"New Construction Project" or "Major Renovation Project".
+See [Embodied carbon](#asset-data-embodied-carbon) for the rules and examples.
 </aside>
 
 ## GET /entities/{entity_id}/assets
@@ -67,6 +75,12 @@ So for example `https://api.gresb.com/api/v1/entities/{entity_id}/assets?per_pag
         "size": 5000,
         "ownership": 55,
         "property_type_code": "HTL",
+        "embodied_carbon_measured": null,
+        "embodied_carbon_measurement_scope": null,
+        "embodied_carbon_measurement_stage": null,
+        "embodied_carbon_absolute": null,
+        "embodied_carbon_epd_share": null,
+        "embodied_carbon_offsets": null,
         "certifications":    [
             {
             "id": {unique_id},
@@ -115,6 +129,12 @@ So for example `https://api.gresb.com/api/v1/entities/{entity_id}/assets?per_pag
         "size": 5000,
         "ownership": null,
         "property_type_code": "HTL",
+        "embodied_carbon_measured": null,
+        "embodied_carbon_measurement_scope": null,
+        "embodied_carbon_measurement_stage": null,
+        "embodied_carbon_absolute": null,
+        "embodied_carbon_epd_share": null,
+        "embodied_carbon_offsets": null,
         "certifications": [
             {
                 "id": {unique_id_2},
@@ -187,6 +207,12 @@ Returns the asset specified in the URL, along with its annual data (if available
     "size": 5000,
     "ownership": 55,
     "property_type_code": "HTL",
+    "embodied_carbon_measured": null,
+    "embodied_carbon_measurement_scope": null,
+    "embodied_carbon_measurement_stage": null,
+    "embodied_carbon_absolute": null,
+    "embodied_carbon_epd_share": null,
+    "embodied_carbon_offsets": null,
     "certifications": [
         {
             "id": {unique_id},
@@ -344,6 +370,12 @@ curl -X POST https://api.gresb.com/api/v1/entities/{entity_id}/assets \
     "ownership_from": '1990-11-10',
     "ownership_to": '2030-01-30',
     "property_type_code": "HTL",
+    "embodied_carbon_measured": null,
+    "embodied_carbon_measurement_scope": null,
+    "embodied_carbon_measurement_stage": null,
+    "embodied_carbon_absolute": null,
+    "embodied_carbon_epd_share": null,
+    "embodied_carbon_offsets": null,
     "certifications": [
         {
             "id": {unique_id},
@@ -447,6 +479,12 @@ curl -X PATCH https://api.gresb.com/api/v1/entities/{entity_id}/assets/{asset_id
     "size": 6000,
     "ownership": 60,
     "property_type_code": "HTL",
+    "embodied_carbon_measured": null,
+    "embodied_carbon_measurement_scope": null,
+    "embodied_carbon_measurement_stage": null,
+    "embodied_carbon_absolute": null,
+    "embodied_carbon_epd_share": null,
+    "embodied_carbon_offsets": null,
     "certifications": [
         {
             "id": {unique_id},
@@ -522,6 +560,99 @@ curl -X PATCH https://api.gresb.com/api/v1/entities/{entity_id}/assets/{asset_id
     "_validations": {
         "errors": {}
     }
+}
+```
+
+## Embodied carbon
+
+The six `embodied_carbon_*` fields are asset characteristics: they are posted
+per asset, next to `size` and `property_type_code`, not inside `annual_data`.
+They can be sent with every endpoint that creates or updates assets, including
+the [Batch Operations](#asset-batch-operations).
+
+They are required for an asset whose `ncmr_status` in the annual data of the
+most recent reporting year is "New Construction Project" or
+"Major Renovation Project". For other assets they are optional, stored as sent,
+and not validated.
+
+For a New Construction or Major Renovation asset:
+
+  - `embodied_carbon_measured` must be `true` or `false`. `null` means the
+    question is not answered: it is never treated as `false`, and the asset is
+    invalid until it is answered. Report `false` when the measurement does not
+    meet at least the Reduced scope.
+  - When `embodied_carbon_measured` is `true`, the scope, stage, absolute value
+    and EPD share are required. `embodied_carbon_offsets` is optional.
+  - When `embodied_carbon_measured` is `false`, the other five fields are not
+    required.
+  - Unless `embodied_carbon_measured` is `false`, `embodied_carbon_absolute`
+    must be greater than 0, and `embodied_carbon_epd_share` must be between 0
+    and 100.
+
+`embodied_carbon_measurement_scope` and `embodied_carbon_measurement_stage` only
+accept the codes listed in the [Data Dictionary](#asset-data-dictionary). Any
+other value is rejected with HTTP status 400 before the asset is validated, and
+nothing is saved.
+
+To clear a value, set it to `null`. Changing the asset's `ncmr_status` never
+clears the embodied carbon values.
+
+```shell
+curl -X PATCH https://api.gresb.com/api/v1/entities/{entity_id}/assets/{asset_id} \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d @- <<JSON
+```
+
+> Request, for a New Construction asset:
+
+```json
+{
+    "embodied_carbon_measured": true,
+    "embodied_carbon_measurement_scope": "full",
+    "embodied_carbon_measurement_stage": "as_built_measurement",
+    "embodied_carbon_absolute": 4250,
+    "embodied_carbon_epd_share": 80,
+    "embodied_carbon_offsets": 10
+}
+```
+
+> Request with only `embodied_carbon_measured`. It is not saved, and the response
+> has HTTP status 422 with these asset errors:
+
+```json
+{
+    "embodied_carbon_measured": true
+}
+```
+
+```json
+{
+    "_validations": {
+        "errors": {
+            "embodied_carbon_measurement_scope": ["must be Full or Reduced"],
+            "embodied_carbon_measurement_stage": ["can't be blank"],
+            "embodied_carbon_absolute": ["can't be blank"],
+            "embodied_carbon_epd_share": ["can't be blank"]
+        }
+    }
+}
+```
+
+> Request with a scope that isn't accepted. The response has HTTP status 400:
+
+```json
+{
+    "embodied_carbon_measurement_scope": "other"
+}
+```
+
+```json
+{
+    "error": "400 - Bad request: Invalid parameters",
+    "messages": [
+        "embodied_carbon_measurement_scope does not have a valid value"
+    ]
 }
 ```
 

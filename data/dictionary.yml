@@ -15,6 +15,12 @@ descriptions:
   asset_ownership: 'Percentage of the asset owned by the reporting entity.'
   asset_gav: 'Gross asset value of the asset at the end of the reporting year.'
   asset_size: 'The total floor area size of the asset - without outdoor/exterior areas. Use the same area metric as reported in RC3.'
+  embodied_carbon_measured: 'TRUE if embodied carbon was measured for the asset and the measurement meets at least the Reduced scope; a measurement below the Reduced scope is reported as FALSE. Empty (null) means not answered, which is never treated as FALSE. Required for New Construction and Major Renovation Projects in the most recent reporting year.'
+  embodied_carbon_measurement_scope: "Scope of the embodied carbon measurement. Required when embodied carbon was measured. Only the following codes are accepted via the API:<br>full: Full = total upfront carbon: life cycle modules A1–A5 (A1–A5 + C for major renovation) and all building layers, excluding furniture & appliances.<br>reduced: Reduced = life cycle modules A1–A3 (Product Stage) and building layers Superstructure, Substructure and Envelope."
+  embodied_carbon_measurement_stage: "Stage at which both the embodied carbon value and the EPD coverage were measured. Required when embodied carbon was measured. Only the following codes are accepted via the API:<br>early_design_benchmark = Early Design Benchmark<br>detailed_design_and_construction_estimate = Detailed Design and Construction Estimate<br>as_built_measurement = As-built Measurement"
+  embodied_carbon_absolute: 'Embodied carbon measured for the reported scope, in tCO2e. Must be greater than 0. Required when embodied carbon was measured.'
+  embodied_carbon_epd_share: 'Share of the measured embodied carbon covered by EPDs or equivalent supplier-specific data, in % (0-100). Required when embodied carbon was measured.'
+  embodied_carbon_offsets: 'Embodied carbon offsets, in tCO2e. Optional.'
   en_emr_tba: 'Has a technical building assessment to identify energy efficiency improvements been performed in the last 3 years?'
   en_emr_amr: 'Energy efficiency measure: Have automatic meter readings for energy been implemented in the last 3 years?'
   en_emr_asur: 'Energy efficiency measure: Have automation system upgrades/replacements been implemented in the last 3 years?'
