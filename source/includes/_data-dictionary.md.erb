@@ -22,6 +22,12 @@ Asset characteristics are posted per asset, not per reporting year.
 | size                 | numeric                 | <%= dictionary_description(:asset_size) %>                 | m<sup>2</sup>/sq. ft |
 | ownership_from             | date                    | <%= dictionary_description(:ownership_from) %>             |                      |
 | ownership_to               | date                    | <%= dictionary_description(:ownership_to) %>               |                      |
+| embodied_carbon_measured          | boolean                 | <%= dictionary_description(:embodied_carbon_measured) %>          |                      |
+| embodied_carbon_measurement_scope | character varying (255) | <%= dictionary_description(:embodied_carbon_measurement_scope) %> |                      |
+| embodied_carbon_measurement_stage | character varying (255) | <%= dictionary_description(:embodied_carbon_measurement_stage) %> |                      |
+| embodied_carbon_absolute          | numeric                 | <%= dictionary_description(:embodied_carbon_absolute) %>          | tCO2e                |
+| embodied_carbon_epd_share         | numeric                 | <%= dictionary_description(:embodied_carbon_epd_share) %>         | %                    |
+| embodied_carbon_offsets           | numeric                 | <%= dictionary_description(:embodied_carbon_offsets) %>           | tCO2e                |
 
 
 Certifications and energy ratings are posted per asset, not per reporting year.

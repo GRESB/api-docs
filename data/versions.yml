@@ -226,3 +226,5 @@
     - "**New (beta):** Documented [Evidence Files (v2 beta)](#evidence-files-v2-beta)."
     - "**Legacy:** With the introduction of version 2, which reads and writes an assessment response per data point, the older portfolio endpoints become legacy. [Portfolio Data](#portfolio-data) and [Portfolio Evidence](#portfolio-evidence) stay documented so partners who use them can keep doing so, but new work should use the version 2 sections. Their endpoints are no longer listed in [Basic Operations](#basic-operations-endpoints)."
     - "**Deprecated:** The [OAuth flow](#api-authorization-oauth-flow) is no longer available. Its section now only describes what it was."
+    - Added six embodied carbon fields to the asset characteristics, required for New Construction and Major Renovation projects. More info can be found [here](#asset-data-embodied-carbon).
+    - Made `is_part_of_net_zero_targets` required for Standing Investments in the most recent reporting year, from the 2027 reporting year. A `null` value is now stored as `null` instead of `false`. More info can be found [here](#asset-data-net-zero-target).
