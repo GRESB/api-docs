@@ -219,3 +219,4 @@
   date: "2026-12-21"
   changes:
     - "**New (beta):** Added the version 2 base addresses, the `409` status code and [Paging](#basic-operations-paging) for version 2 lists to [Basic Operations](#basic-operations-endpoints)."
+    - "**New (beta):** Documented [Reporting Entities (v2 beta)](#reporting-entities-v2-beta). The version 1 entity endpoints are now marked as legacy."

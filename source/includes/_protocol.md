@@ -24,8 +24,10 @@ The following paths/endpoints are available:
 | Path | HTTP verbs/methods | Version
 |------|--------------------|--------
 | [/certifications](#asset-certifications) | GET | v1
-| [/entities](#reporting-entities) | GET | v1
-| [/entities/{entity_id}](#reporting-entities) | GET | v1
+| [/entities](#reporting-entities) | GET | v1 (legacy)
+| [/entities/{entity_id}](#reporting-entities) | GET | v1 (legacy)
+| [/entities](#reporting-entities-v2-beta-get-entities) | GET | v2 (beta)
+| [/entities/{entity_uuid}](#reporting-entities-v2-beta-get-entities-entity_uuid) | GET | v2 (beta)
 | [/entities/{entity_id}/assets](#asset-data) | GET, POST | v1
 | [/entities/{entity_id}/assets/{gresb_asset_id}](#asset-data) | GET, PATCH, DELETE | v1
 | [/entities/{entity_id}/assets/batches](#asset-batch-operations) | POST | v1
