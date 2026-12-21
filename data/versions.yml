@@ -215,3 +215,7 @@
     - Removed `owned_entire_period` field from annual data.
     - Moved `ownership_from` & `ownership_to` from annual data fields to asset characteristics.
     - Added validation that prevents duplicate asset names within a single portfolio.
+- version: "2.09"
+  date: "2026-12-21"
+  changes:
+    - "**New (beta):** Added the version 2 base addresses, the `409` status code and [Paging](#basic-operations-paging) for version 2 lists to [Basic Operations](#basic-operations-endpoints)."
