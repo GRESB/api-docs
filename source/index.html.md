@@ -38,7 +38,7 @@ includes:
   - v2-evidence-files.md
   - portfolio.md
   - evidence.md
-  - versioning.md.erb
+  - changelog.md.erb
 
 search: true
 ---

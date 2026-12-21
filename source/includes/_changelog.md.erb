@@ -1,0 +1,15 @@
+# API Changelog
+
+All updates to our API will be documented in this section. If a
+backwards-incompatible update is released, all API users will be notified in
+advance and be given ample time to upgrade.
+
+
+<dl>
+  <% data.changelog.sort_by(&:date).reverse.each do |entry| %>
+    <dt><%= Date.parse(entry.date).strftime("%b %d, %Y") %></dt>
+    <dd>
+      <%= markdown(Array(entry.changes).map { |c| "* #{c.strip}" }.join("\n")) %>
+    </dd>
+  <% end %>
+</dl>
