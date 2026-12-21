@@ -29,6 +29,7 @@ includes:
   - data-dictionary.md.erb
   - certifications.md
   - energy-ratings.md
+  - v2-reference-data.md
   - portfolio.md
   - evidence.md
   - versioning.md.erb
