@@ -32,6 +32,7 @@ includes:
   - v2-reference-data.md
   - v2-responses.md
   - v2-data-point-values.md
+  - v2-evidence-files.md
   - portfolio.md
   - evidence.md
   - versioning.md.erb
