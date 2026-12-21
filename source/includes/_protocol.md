@@ -31,8 +31,8 @@ The following paths/endpoints are available:
 | [/entities/{entity_id}/assets](#asset-data) | GET, POST | v1
 | [/entities/{entity_id}/assets/{gresb_asset_id}](#asset-data) | GET, PATCH, DELETE | v1
 | [/entities/{entity_id}/assets/batches](#asset-batch-operations) | POST | v1
-| [/lists](#portfolio-data-get-lists) | GET | v0
-| [/lists/:slug](#portfolio-data-get-lists-slug) | GET | v0
+| [/lists](#portfolio-data-get-lists) | GET | v0 (legacy)
+| [/lists/:slug](#portfolio-data-get-lists-slug) | GET | v0 (legacy)
 | [/data-types/{name}/versions](#reference-data-v2-beta-get-data-types-name-versions) | GET | v2 (beta)
 | [/data-types/{name}/versions/{version}](#reference-data-v2-beta-get-data-types-name-versions-version) | GET | v2 (beta)
 | [/data-point-definitions/{name}/versions](#reference-data-v2-beta-get-data-point-definitions-name-versions) | GET | v2 (beta)
@@ -45,10 +45,8 @@ The following paths/endpoints are available:
 | [/entities/{entity_uuid}/responses/{response_uuid}/accessible-data-points/{name}](#data-point-values-v2-beta-get-entities-entity_uuid-responses-response_uuid-accessible-data-points-name) | GET, PUT, DELETE | v2 (beta)
 | [/entities/{entity_uuid}/evidence-files](#evidence-files-v2-beta-post-entities-entity_uuid-evidence-files) | GET, POST | v2 (beta)
 | [/entities/{entity_uuid}/evidence-files/{file_uuid}](#evidence-files-v2-beta-get-entities-entity_uuid-evidence-files-file_uuid) | GET | v2 (beta)
-| [/entities/{entity_id}/responses](#portfolio-data-get-entities-entity_id-responses) | GET | v0
-| [/entities/{entity_id}/responses/{response_id}](#portfolio-data-get-entities-entity_id-responses-response_id) | GET | v0
-| [/entities/{entity_id}/responses/{response_id}/values/{variable}](#portfolio-data-get-entities-entity_id-responses-response_id-values-variable) | GET, POST | v0
-| [/entities/{entity_id}/responses/{response_id}/documents](#portfolio-evidence-post-documents-indicate-evidence-type-and-url-for-file) | POST | v0
+
+The **v0** endpoints for responses, values and evidence documents are legacy and no longer listed here. They are still described in [Portfolio Data](#portfolio-data) and [Portfolio Evidence](#portfolio-evidence).
 
 ## Common HTTP Verbs
 

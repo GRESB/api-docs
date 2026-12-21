@@ -14,6 +14,8 @@ toc_labels:
     - basic-operations-paging
   legacy:
     - reporting-entities
+    - portfolio-data
+    - portfolio-evidence
   deprecated: []
 
 includes:
@@ -57,4 +59,4 @@ For testing the API, we suggest using one of the following tools:
 - [Insomnia REST Client](https://insomnia.rest/)
 - [HTTPie](https://httpie.org/)
 
-For the data mapping exercise on the portfolio level, you can make use of [Real Estate Assessment variables](https://gresb-prd-public.s3.us-east-1.amazonaws.com/2026/data_partners/2026_real_estate_variables.xlsx). This file presents most of the variables of a response along with their description, data type, and accepted values.
+To map the variables of the older portfolio endpoints to the data points of version 2, follow the [variable to data point map](https://gresb-prd-public.s3.us-east-1.amazonaws.com/2027/Data_Partners/re_2027_variable_to_data_point_map.csv). The [/structure](#responses-v2-beta-get-entities-entity_uuid-responses-response_uuid-structure) endpoint also helps to understand how the survey is built: its components, sections, questions and the data point behind each answer.
