@@ -12,7 +12,8 @@ toc_footers:
 toc_labels:
   beta:
     - basic-operations-paging
-  legacy: []
+  legacy:
+    - reporting-entities
   deprecated: []
 
 includes:
@@ -20,6 +21,7 @@ includes:
   - protocol.md
   - oauth2.md
   - reporting-entities.md
+  - v2-entities.md
   - assets.md
   - batch-operations.md
   - outliers.md
