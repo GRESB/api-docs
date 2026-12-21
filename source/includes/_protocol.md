@@ -12,27 +12,29 @@ API and authorize access to our user's entities.
 
 ## Endpoints
 
-The API is versioned. With the introduction of portfolio-level endpoints, the current application uses both **v0** and **v1**. This means the base URLs are:
+The API is versioned. The current application uses both **v1** and **v2**. This means the base URLs are:
 
-- Testing Sandbox: <https://demo-api.gresb.com/api/v0> for portfolio-level, and <https://demo-api.gresb.com/api/v1> for asset-level API endpoints. Please be aware that any UI functionalities (i.e. login) are hosted on <https://demo-portal.gresb.com>.
-- Production: <https://api.gresb.com/api/v0> for portfolio-level, and <https://api.gresb.com/api/v1> for asset-level API endpoints. Please be aware that any UI functionalities (i.e. login) are hosted on <https://portal.gresb.com>.
+- Testing Sandbox: <https://demo-api.gresb.com/api/v2> for portfolio-level, and <https://demo-api.gresb.com/api/v1> for asset-level API endpoints. Please be aware that any UI functionalities (i.e. login) are hosted on <https://demo-portal.gresb.com>.
+- Production: <https://api.gresb.com/api/v2> for portfolio-level, and <https://api.gresb.com/api/v1> for asset-level API endpoints. Please be aware that any UI functionalities (i.e. login) are hosted on <https://portal.gresb.com>.
+
+Version 2 is in **beta**: its contract can still change until it is stable.
 
 The following paths/endpoints are available:
 
-| Path                                                                                | HTTP verbs/methods | Version
-|-------------------------------------------------------------------------------------|--------------------|--------
-| [/certifications](#asset-certifications)                                                  | GET                | v1
-| [/entities](#reporting-entities)                                                    | GET                | v1
-| [/entities/{entity_id}](#reporting-entities)                                        | GET                | v1
-| [/entities/{entity_id}/assets](#asset-data)                                         | GET, POST          | v1
-| [/entities/{entity_id}/assets/{gresb_asset_id}](#asset-data)                        | GET, PATCH, DELETE | v1
-| [/entities/{entity_id}/assets/batches](#asset-batch-operations)                     | POST               | v1
-| [/lists](#portfolio-data-get-lists)                                                 | GET                | v0
-| [/lists/:slug](#portfolio-data-get-lists-slug)                                      | GET                | v0
-| [/entities/{entity_id}/responses](#portfolio-data-get-entities-entity_id-responses) | GET                | v0
+| Path | HTTP verbs/methods | Version
+|------|--------------------|--------
+| [/certifications](#asset-certifications) | GET | v1
+| [/entities](#reporting-entities) | GET | v1
+| [/entities/{entity_id}](#reporting-entities) | GET | v1
+| [/entities/{entity_id}/assets](#asset-data) | GET, POST | v1
+| [/entities/{entity_id}/assets/{gresb_asset_id}](#asset-data) | GET, PATCH, DELETE | v1
+| [/entities/{entity_id}/assets/batches](#asset-batch-operations) | POST | v1
+| [/lists](#portfolio-data-get-lists) | GET | v0
+| [/lists/:slug](#portfolio-data-get-lists-slug) | GET | v0
+| [/entities/{entity_id}/responses](#portfolio-data-get-entities-entity_id-responses) | GET | v0
 | [/entities/{entity_id}/responses/{response_id}](#portfolio-data-get-entities-entity_id-responses-response_id) | GET | v0
 | [/entities/{entity_id}/responses/{response_id}/values/{variable}](#portfolio-data-get-entities-entity_id-responses-response_id-values-variable) | GET, POST | v0
-| [/entities/{entity_id}/responses/{response_id}/documents](#portfolio-evidence-post-documents-indicate-evidence-type-and-url-for-file)         | POST                | v0
+| [/entities/{entity_id}/responses/{response_id}/documents](#portfolio-evidence-post-documents-indicate-evidence-type-and-url-for-file) | POST | v0
 
 ## Common HTTP Verbs
 
@@ -80,6 +82,7 @@ Standard HTTP status codes indicate success or failure of an API request.
 | 401  | Unauthorized         | Authentication credentials were missing or invalid. See [authorization](#api-authorization) for more assistance.                     |
 | 403  | Forbidden            | The request was refused because your account did not receive permission to complete this action.                                     |
 | 404  | Not Found            | The requested item does not exist.                                                                                                   |
+| 409  | Conflict             | Version 2 only. The value was changed by someone else since it was read. Read it again and retry.                                    |
 | 422  | Unprocessable Entity | The request to create or update a resource resulted in validation errors. Error details are returned in the response body.           |
 | 429  | Too Many Requests    | The request was refused due excessive use. The batch endpoint is rate-limited to prevent abuse. Usage is tracked per access token.   |
 | 5xx  | Serverside Error     | An error has occurred on our servers.  Please wait a few minutes and try again or notify us if the errors persists.                  |
@@ -97,3 +100,30 @@ Unless otherwise documented all responses are JSON-encoded. `Content-Type: appli
 All date values send to the API must be [ISO 8601 formatted](https://en.wikipedia.org/wiki/ISO_8601) (YYYY-MM-DD).
 Requests with incorrect format on any date fields will be rejected and an error is shown.
 This rule won't apply if empty values ("" or null) for date fields are given.
+
+## Paging
+
+This applies to the list endpoints of **version 2** only. Version 1 list endpoints are paged as described in their own sections.
+
+> A page of a version 2 list:
+
+```json
+{
+  "data": [],
+  "links": {
+    "next": "https://api.gresb.com/api/v2/entities?limit=2&cursor=eyJwIjoyfQ"
+  },
+  "meta": {}
+}
+```
+
+Version 2 lists are paged with cursors. Every version 2 list endpoint accepts these two filters:
+
+| Filter   | Type    | Default | Limit |
+|----------|---------|---------|-------|
+| `cursor` | string  |         |       |
+| `limit`  | integer | 15      | 100   |
+
+A page holds 15 items by default. `limit` changes that, up to 100. A larger `limit` is rejected with `400`.
+
+To read the next page, call the `next` link as it is. It is `null` on the last page. There is no page number or total count: a cursor stays correct while items are added or removed between calls.

@@ -10,7 +10,8 @@ toc_footers:
 # Labels shown next to menu entries, listed by heading id.
 # Headings ending in "(v2 beta)" get the "v2 beta" label without being listed.
 toc_labels:
-  beta: []
+  beta:
+    - basic-operations-paging
   legacy: []
   deprecated: []
 
@@ -41,6 +42,8 @@ Data needs to be submitted for the asset and portfolio. Asset data is aggregated
 Asset data consists of utility data reflecting the performance of the portfolio. Provided per building, across energy, GHG, water, and waste, **for the last two years of data**.
 Portfolio data consists of Management, Performance, Development, and Residential indicators which consist of checkboxes, radiobuttons, text fields, and evidence.
 See the <a href='https://documents.gresb.com/index.html'>Real Estate Reference Guide</a> for more information.
+
+Version 2 of the API, which reads and writes an assessment response per data point, is available in **beta**. Its sections are marked "(v2 beta)" and are listed under [Endpoints](#basic-operations-endpoints).
 
 For testing the API, we suggest using one of the following tools:
 
