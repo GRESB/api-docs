@@ -16,7 +16,8 @@ toc_labels:
     - reporting-entities
     - portfolio-data
     - portfolio-evidence
-  deprecated: []
+  deprecated:
+    - api-authorization-oauth-flow
 
 includes:
 
