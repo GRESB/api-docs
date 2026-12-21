@@ -19,7 +19,7 @@ Files belong to the entity, not to a response.
 ]
 ```
 
-A file is attached to a data point by putting its UUID in that data point's value, using the endpoints in [Data Point Values (v2 beta)](#data-point-values-v2-beta). Which kinds of evidence a data point accepts, and whether each item needs a description, is in the `evidence_rules` of the [structure](#responses-v2-beta-get-entities-entity_uuid-responses-response_uuid-structure).
+A file is attached to a data point by putting its UUID in that data point's value, using the endpoints in [Data Point Values (v2 beta)](#data-point-values-v2). Which kinds of evidence a data point accepts, and whether each item needs a description, is in the `evidence_rules` of the [structure](#responses-v2-get-entities-entity_uuid-responses-response_uuid-structure).
 
 ## POST /entities/{entity_uuid}/evidence-files
 

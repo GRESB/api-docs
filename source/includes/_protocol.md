@@ -26,25 +26,25 @@ The following paths/endpoints are available:
 | [/certifications](#asset-certifications) | GET | v1
 | [/entities](#reporting-entities) | GET | v1 (legacy)
 | [/entities/{entity_id}](#reporting-entities) | GET | v1 (legacy)
-| [/entities](#reporting-entities-v2-beta-get-entities) | GET | v2 (beta)
-| [/entities/{entity_uuid}](#reporting-entities-v2-beta-get-entities-entity_uuid) | GET | v2 (beta)
+| [/entities](#reporting-entities-v2-get-entities) | GET | v2 (beta)
+| [/entities/{entity_uuid}](#reporting-entities-v2-get-entities-entity_uuid) | GET | v2 (beta)
 | [/entities/{entity_id}/assets](#asset-data) | GET, POST | v1
 | [/entities/{entity_id}/assets/{gresb_asset_id}](#asset-data) | GET, PATCH, DELETE | v1
 | [/entities/{entity_id}/assets/batches](#asset-batch-operations) | POST | v1
 | [/lists](#portfolio-data-get-lists) | GET | v0 (legacy)
 | [/lists/:slug](#portfolio-data-get-lists-slug) | GET | v0 (legacy)
-| [/data-types/{name}/versions](#reference-data-v2-beta-get-data-types-name-versions) | GET | v2 (beta)
-| [/data-types/{name}/versions/{version}](#reference-data-v2-beta-get-data-types-name-versions-version) | GET | v2 (beta)
-| [/data-point-definitions/{name}/versions](#reference-data-v2-beta-get-data-point-definitions-name-versions) | GET | v2 (beta)
-| [/data-point-definitions/{name}/versions/{version}](#reference-data-v2-beta-get-data-point-definitions-name-versions-version) | GET | v2 (beta)
-| [/entities/{entity_uuid}/responses](#responses-v2-beta-get-entities-entity_uuid-responses) | GET | v2 (beta)
-| [/entities/{entity_uuid}/responses/{response_uuid}](#responses-v2-beta-get-entities-entity_uuid-responses-response_uuid) | GET | v2 (beta)
-| [/entities/{entity_uuid}/responses/{response_uuid}/structure](#responses-v2-beta-get-entities-entity_uuid-responses-response_uuid-structure) | GET | v2 (beta)
-| [/entities/{entity_uuid}/responses/{response_uuid}/progress](#responses-v2-beta-get-entities-entity_uuid-responses-response_uuid-progress) | GET | v2 (beta)
-| [/entities/{entity_uuid}/responses/{response_uuid}/accessible-data-points](#data-point-values-v2-beta-get-entities-entity_uuid-responses-response_uuid-accessible-data-points) | GET, POST | v2 (beta)
-| [/entities/{entity_uuid}/responses/{response_uuid}/accessible-data-points/{name}](#data-point-values-v2-beta-get-entities-entity_uuid-responses-response_uuid-accessible-data-points-name) | GET, PUT, DELETE | v2 (beta)
-| [/entities/{entity_uuid}/evidence-files](#evidence-files-v2-beta-post-entities-entity_uuid-evidence-files) | GET, POST | v2 (beta)
-| [/entities/{entity_uuid}/evidence-files/{file_uuid}](#evidence-files-v2-beta-get-entities-entity_uuid-evidence-files-file_uuid) | GET | v2 (beta)
+| [/data-types/{name}/versions](#reference-data-v2-get-data-types-name-versions) | GET | v2 (beta)
+| [/data-types/{name}/versions/{version}](#reference-data-v2-get-data-types-name-versions-version) | GET | v2 (beta)
+| [/data-point-definitions/{name}/versions](#reference-data-v2-get-data-point-definitions-name-versions) | GET | v2 (beta)
+| [/data-point-definitions/{name}/versions/{version}](#reference-data-v2-get-data-point-definitions-name-versions-version) | GET | v2 (beta)
+| [/entities/{entity_uuid}/responses](#responses-v2-get-entities-entity_uuid-responses) | GET | v2 (beta)
+| [/entities/{entity_uuid}/responses/{response_uuid}](#responses-v2-get-entities-entity_uuid-responses-response_uuid) | GET | v2 (beta)
+| [/entities/{entity_uuid}/responses/{response_uuid}/structure](#responses-v2-get-entities-entity_uuid-responses-response_uuid-structure) | GET | v2 (beta)
+| [/entities/{entity_uuid}/responses/{response_uuid}/progress](#responses-v2-get-entities-entity_uuid-responses-response_uuid-progress) | GET | v2 (beta)
+| [/entities/{entity_uuid}/responses/{response_uuid}/accessible-data-points](#data-point-values-v2-get-entities-entity_uuid-responses-response_uuid-accessible-data-points) | GET, POST | v2 (beta)
+| [/entities/{entity_uuid}/responses/{response_uuid}/accessible-data-points/{name}](#data-point-values-v2-get-entities-entity_uuid-responses-response_uuid-accessible-data-points-name) | GET, PUT, DELETE | v2 (beta)
+| [/entities/{entity_uuid}/evidence-files](#evidence-files-v2-post-entities-entity_uuid-evidence-files) | GET, POST | v2 (beta)
+| [/entities/{entity_uuid}/evidence-files/{file_uuid}](#evidence-files-v2-get-entities-entity_uuid-evidence-files-file_uuid) | GET | v2 (beta)
 
 The **v0** endpoints for responses, values and evidence documents are legacy and no longer listed here. They are still described in [Portfolio Data](#portfolio-data) and [Portfolio Evidence](#portfolio-evidence).
 

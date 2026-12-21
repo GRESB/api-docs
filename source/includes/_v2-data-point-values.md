@@ -101,8 +101,8 @@ curl "https://api.gresb.com/api/v2/entities/5b0e8c3a-1f4d-4a92-8e17-2c6b9d0f4a13
 - `definition` holds what does not change per response: name, version, data type and unit.
 - The other keys describe this response: `required`, `visible`, `value`, `valid`, `errors`, `created_at`, `updated_at` and `etag`.
 - A data point with no value has `value`, `valid`, `created_at`, `updated_at` and `etag` set to `null` and an empty `errors` list. Use `answered=false` to list those.
-- Evidence files are part of the evidence data point's value. See [Evidence Files (v2 beta)](#evidence-files-v2-beta).
-- `visible` is whether the data point is shown right now. A hidden one can't be written until it is. Which answers show or hide it is in the `show_rules` of the [structure](#responses-v2-beta-get-entities-entity_uuid-responses-response_uuid-structure). In the example, `evidences` is visible because `assessment` is answered "Yes".
+- Evidence files are part of the evidence data point's value. See [Evidence Files (v2 beta)](#evidence-files-v2).
+- `visible` is whether the data point is shown right now. A hidden one can't be written until it is. Which answers show or hide it is in the `show_rules` of the [structure](#responses-v2-get-entities-entity_uuid-responses-response_uuid-structure). In the example, `evidences` is visible because `assessment` is answered "Yes".
 
 ## GET /entities/{entity_uuid}/responses/{response_uuid}/accessible-data-points/{name}
 
@@ -145,7 +145,7 @@ curl https://api.gresb.com/api/v2/entities/{entity_uuid}/responses/{response_uui
 }
 ```
 
-The data point in the example is visible because every question above it in the [structure](#responses-v2-beta-get-entities-entity_uuid-responses-response_uuid-structure) has the answer its `show_rules` need, ending with "Externally verified" on `review.type`. Picking "Externally assured" there would hide it and show `assured.scheme` instead.
+The data point in the example is visible because every question above it in the [structure](#responses-v2-get-entities-entity_uuid-responses-response_uuid-structure) has the answer its `show_rules` need, ending with "Externally verified" on `review.type`. Picking "Externally assured" there would hide it and show `assured.scheme` instead.
 
 A data point with no value yet returns `200` with `"value": null`.
 
@@ -216,7 +216,7 @@ curl -X PUT https://api.gresb.com/api/v2/entities/{entity_uuid}/responses/{respo
 }
 ```
 
-A write can show or hide other data points. To see which, read the [accessible data points](#data-point-values-v2-beta-get-entities-entity_uuid-responses-response_uuid-accessible-data-points) again, for example with `visible=true`.
+A write can show or hide other data points. To see which, read the [accessible data points](#data-point-values-v2-get-entities-entity_uuid-responses-response_uuid-accessible-data-points) again, for example with `visible=true`.
 
 Other outcomes:
 

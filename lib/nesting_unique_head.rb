@@ -7,9 +7,12 @@ class NestingUniqueHeadCounter < Middleman::Renderers::MiddlemanRedcarpetHTML
     @@headers_history = {} if !defined?(@@headers_history)
   end
 
+  # "(v2 beta)" in a heading is shown to readers, but the id leaves out
+  # "beta" so links keep working once version 2 is no longer in beta.
   def header(text, header_level)
-    friendly_text = text.gsub(/<[^>]*>/,"").parameterize
-    @@headers_history[header_level] = text.parameterize
+    id_text = text.sub(/\(v2 beta\)/, '(v2)')
+    friendly_text = id_text.gsub(/<[^>]*>/,"").parameterize
+    @@headers_history[header_level] = id_text.parameterize
 
     if header_level > 1
       for i in (header_level - 1).downto(1)

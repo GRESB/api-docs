@@ -1,7 +1,7 @@
 # Portfolio Evidence
 
 <aside class="warning">
-This section describes the <strong>v0</strong> evidence endpoints, which are <strong>considered legacy</strong>. They are replaced by version 2: <a href="#evidence-files-v2-beta">Evidence Files (v2 beta)</a>.
+This section describes the <strong>v0</strong> evidence endpoints, which are <strong>considered legacy</strong>. They are replaced by version 2: <a href="#evidence-files-v2">Evidence Files (v2 beta)</a>.
 </aside>
 
 Evidence uploads are either hyperlinks or files, depending on available options per indicator. It is possible to submit more than one evidence per indicator.
