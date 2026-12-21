@@ -164,6 +164,34 @@ html, body {
     color: $nav-active-parent-text;
   }
 
+  // labels shown next to a menu entry
+  .toc-label {
+    margin-left: 4px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  // a deprecated section
+  .toc-deprecated {
+    background-color: $aside-warning-bg;
+    color: #fff;
+  }
+
+  // a section kept for older clients, replaced by version 2
+  .toc-legacy {
+    background-color: $toc-legacy-bg;
+    color: $nav-subitem-bg;
+  }
+
+  // a section of version 2, which is in beta
+  .toc-beta {
+    background-color: $aside-notice-bg;
+    color: $nav-subitem-bg;
+  }
+
   .toc-list-h2 {
     display: none;
     background-color: $nav-subitem-bg;

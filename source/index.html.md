@@ -7,6 +7,13 @@ toc_footers:
   - <a href='https://github.com/GRESB/api-docs'>Or file an issue</a>
   - <a href='http://github.com/tripit/slate'>Documentation Powered by Slate</a>
 
+# Labels shown next to menu entries, listed by heading id.
+# Headings ending in "(v2 beta)" get the "v2 beta" label without being listed.
+toc_labels:
+  beta: []
+  legacy: []
+  deprecated: []
+
 includes:
 
   - protocol.md
