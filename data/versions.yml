@@ -225,3 +225,4 @@
     - "**New (beta):** Documented [Data Point Values (v2 beta)](#data-point-values-v2-beta)."
     - "**New (beta):** Documented [Evidence Files (v2 beta)](#evidence-files-v2-beta)."
     - "**Legacy:** With the introduction of version 2, which reads and writes an assessment response per data point, the older portfolio endpoints become legacy. [Portfolio Data](#portfolio-data) and [Portfolio Evidence](#portfolio-evidence) stay documented so partners who use them can keep doing so, but new work should use the version 2 sections. Their endpoints are no longer listed in [Basic Operations](#basic-operations-endpoints)."
+    - "**Deprecated:** The [OAuth flow](#api-authorization-oauth-flow) is no longer available. Its section now only describes what it was."
