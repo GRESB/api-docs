@@ -1,7 +1,7 @@
 # Portfolio Data
 
 <aside class="warning">
-This section describes the <strong>v0</strong> portfolio endpoints, which are <strong>considered legacy</strong>. They are replaced by version 2: <a href="#reference-data-v2-beta">Reference Data (v2 beta)</a>, <a href="#responses-v2-beta">Responses (v2 beta)</a> and <a href="#data-point-values-v2-beta">Data Point Values (v2 beta)</a>.
+This section describes the <strong>v0</strong> portfolio endpoints, which are <strong>considered legacy</strong>. They are replaced by version 2: <a href="#reference-data-v2">Reference Data (v2 beta)</a>, <a href="#responses-v2">Responses (v2 beta)</a> and <a href="#data-point-values-v2">Data Point Values (v2 beta)</a>.
 </aside>
 
 With the introduction of portfolio-level endpoints, users associated with a data partnership can now submit portfolio-level data on behalf of the reporting entities and fill in the Real Estate Assessment in full. Mind that portfolio-level APIs do not serve all the functionalities in the Portal, such as aggregation, validation, and submission; meaning that API users should still make use of the Portal UI for the end-to-end submission flow.

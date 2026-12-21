@@ -219,11 +219,11 @@
   date: "2026-12-21"
   changes:
     - "**New (beta):** Added the version 2 base addresses, the `409` status code and [Paging](#basic-operations-paging) for version 2 lists to [Basic Operations](#basic-operations-endpoints)."
-    - "**New (beta):** Documented [Reporting Entities (v2 beta)](#reporting-entities-v2-beta). The version 1 entity endpoints are now marked as legacy."
-    - "**New (beta):** Documented [Reference Data (v2 beta)](#reference-data-v2-beta)."
-    - "**New (beta):** Documented [Responses (v2 beta)](#responses-v2-beta)."
-    - "**New (beta):** Documented [Data Point Values (v2 beta)](#data-point-values-v2-beta)."
-    - "**New (beta):** Documented [Evidence Files (v2 beta)](#evidence-files-v2-beta)."
+    - "**New (beta):** Documented [Reporting Entities (v2 beta)](#reporting-entities-v2). The version 1 entity endpoints are now marked as legacy."
+    - "**New (beta):** Documented [Reference Data (v2 beta)](#reference-data-v2)."
+    - "**New (beta):** Documented [Responses (v2 beta)](#responses-v2)."
+    - "**New (beta):** Documented [Data Point Values (v2 beta)](#data-point-values-v2)."
+    - "**New (beta):** Documented [Evidence Files (v2 beta)](#evidence-files-v2)."
     - "**Legacy:** With the introduction of version 2, which reads and writes an assessment response per data point, the older portfolio endpoints become legacy. [Portfolio Data](#portfolio-data) and [Portfolio Evidence](#portfolio-evidence) stay documented so partners who use them can keep doing so, but new work should use the version 2 sections. Their endpoints are no longer listed in [Basic Operations](#basic-operations-endpoints)."
     - "**Deprecated:** The [OAuth flow](#api-authorization-oauth-flow) is no longer available. Its section now only describes what it was."
     - Added six embodied carbon fields to the asset characteristics, required for New Construction and Major Renovation projects. More info can be found [here](#asset-data-embodied-carbon).

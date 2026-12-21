@@ -6,7 +6,7 @@ Version 2 is in <strong>beta</strong>. Its contract can still change until it is
 
 Reference data says what a value must look like before it is sent. A **data point definition** says what a data point means, its limits and its data type. A **data type** gives the shape of a value. Both have versions.
 
-A response uses one version of each definition, the one named in its [structure](#responses-v2-beta-get-entities-entity_uuid-responses-response_uuid-structure) and in its [accessible data points](#data-point-values-v2-beta).
+A response uses one version of each definition, the one named in its [structure](#responses-v2-get-entities-entity_uuid-responses-response_uuid-structure) and in its [accessible data points](#data-point-values-v2).
 
 The names, labels, descriptions, constraints and values in the examples below are illustrative.
 
@@ -67,7 +67,7 @@ curl https://api.gresb.com/api/v2/data-types/VerticalDesignRequirement/versions 
 }
 ```
 
-Each item has the same fields as [one version of a data type](#reference-data-v2-beta-get-data-types-name-versions-version), including `values`, `element_type` or `element_types` for its kind. The built-in types have only version 1.
+Each item has the same fields as [one version of a data type](#reference-data-v2-get-data-types-name-versions-version), including `values`, `element_type` or `element_types` for its kind. The built-in types have only version 1.
 
 Other outcomes:
 
@@ -260,7 +260,7 @@ curl https://api.gresb.com/api/v2/data-point-definitions/development.stakeholder
 }
 ```
 
-Each item has the same fields as [one version of a data point definition](#reference-data-v2-beta-get-data-point-definitions-name-versions-version): label, description, constraint and the data type in full. A response uses one version of each definition; this list shows the others too.
+Each item has the same fields as [one version of a data point definition](#reference-data-v2-get-data-point-definitions-name-versions-version): label, description, constraint and the data type in full. A response uses one version of each definition; this list shows the others too.
 
 Other outcomes:
 
@@ -311,4 +311,4 @@ The example is a definition whose data type is a tuple: the name and job title o
 
 - `label` is the display name of the definition and can be empty.
 - `constraint` is a rule on the value written as an expression, such as `"value >= 0"`. It is `null` when there is none.
-- `data_type` has the same fields as [one version of a data type](#reference-data-v2-beta-get-data-types-name-versions-version).
+- `data_type` has the same fields as [one version of a data type](#reference-data-v2-get-data-types-name-versions-version).
