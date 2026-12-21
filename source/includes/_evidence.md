@@ -1,5 +1,9 @@
 # Portfolio Evidence
 
+<aside class="warning">
+This section describes the <strong>v0</strong> evidence endpoints, which are <strong>considered legacy</strong>. They are replaced by version 2: <a href="#evidence-files-v2-beta">Evidence Files (v2 beta)</a>.
+</aside>
+
 Evidence uploads are either hyperlinks or files, depending on available options per indicator. It is possible to submit more than one evidence per indicator.
 
 Multiple steps need to be taken to submit an evidence item and it is not possible to combine these steps within one request. Similar to the UI, each evidence submission has to indicate file type, a valid URL pointing to the evidence, and notes. An additional step can be taken to change the setting for sharing the evidence document to investors. This setting is not applicable when submitting evidence as a hyperlink (shared with investors by defualt).
