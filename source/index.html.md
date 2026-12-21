@@ -31,6 +31,7 @@ includes:
   - energy-ratings.md
   - v2-reference-data.md
   - v2-responses.md
+  - v2-data-point-values.md
   - portfolio.md
   - evidence.md
   - versioning.md.erb
