@@ -242,7 +242,7 @@ curl https://api.gresb.com/api/v2/entities/5b0e8c3a-1f4d-4a92-8e17-2c6b9d0f4a13/
 }
 ```
 
-This is the structure of the whole survey, not of this response: every question and answer is listed, whatever the entity has answered, hidden or left out. It is the same for every response to that survey. Use the accessible data points and the [progress](#responses-v2-beta-get-entities-entity_uuid-responses-response_uuid-progress) for what applies to this response.
+This is the structure of the whole survey, not of this response: every question and answer is listed, whatever the entity has answered, hidden or left out. It is the same for every response to that survey. Use the [accessible data points](#data-point-values-v2-beta) and the [progress](#responses-v2-beta-get-entities-entity_uuid-responses-response_uuid-progress) for what applies to this response.
 
 The example is cut down to one branch of one indicator (`RP1`). The data type names, the option lists and the evidence question in it are illustrative.
 
@@ -321,7 +321,7 @@ curl https://api.gresb.com/api/v2/entities/5b0e8c3a-1f4d-4a92-8e17-2c6b9d0f4a13/
 }
 ```
 
-- The `accessible_data_points` lists use the same data points as the accessible data points of the response, visible ones only. `incomplete` have no value yet, or have a value that is not valid. `complete` have a valid value.
+- The `accessible_data_points` lists use the same data points as the [accessible data points](#data-point-values-v2-beta) of the response, visible ones only. `incomplete` have no value yet, or have a value that is not valid. `complete` have a valid value.
 - Each item says whether it is `required` before submitting.
 - `errors` is empty for a blank data point and lists what is wrong when a value is present but not valid. A missing value is not an error.
 - `valid` says whether the response as a whole passes validation.
