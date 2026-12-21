@@ -37,6 +37,10 @@ The following paths/endpoints are available:
 | [/data-types/{name}/versions/{version}](#reference-data-v2-beta-get-data-types-name-versions-version) | GET | v2 (beta)
 | [/data-point-definitions/{name}/versions](#reference-data-v2-beta-get-data-point-definitions-name-versions) | GET | v2 (beta)
 | [/data-point-definitions/{name}/versions/{version}](#reference-data-v2-beta-get-data-point-definitions-name-versions-version) | GET | v2 (beta)
+| [/entities/{entity_uuid}/responses](#responses-v2-beta-get-entities-entity_uuid-responses) | GET | v2 (beta)
+| [/entities/{entity_uuid}/responses/{response_uuid}](#responses-v2-beta-get-entities-entity_uuid-responses-response_uuid) | GET | v2 (beta)
+| [/entities/{entity_uuid}/responses/{response_uuid}/structure](#responses-v2-beta-get-entities-entity_uuid-responses-response_uuid-structure) | GET | v2 (beta)
+| [/entities/{entity_uuid}/responses/{response_uuid}/progress](#responses-v2-beta-get-entities-entity_uuid-responses-response_uuid-progress) | GET | v2 (beta)
 | [/entities/{entity_id}/responses](#portfolio-data-get-entities-entity_id-responses) | GET | v0
 | [/entities/{entity_id}/responses/{response_id}](#portfolio-data-get-entities-entity_id-responses-response_id) | GET | v0
 | [/entities/{entity_id}/responses/{response_id}/values/{variable}](#portfolio-data-get-entities-entity_id-responses-response_id-values-variable) | GET, POST | v0

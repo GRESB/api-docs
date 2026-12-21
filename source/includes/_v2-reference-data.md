@@ -6,7 +6,7 @@ Version 2 is in <strong>beta</strong>. Its contract can still change until it is
 
 Reference data says what a value must look like before it is sent. A **data point definition** says what a data point means, its limits and its data type. A **data type** gives the shape of a value. Both have versions.
 
-A response uses one version of each definition, the one named in its structure and in its accessible data points.
+A response uses one version of each definition, the one named in its [structure](#responses-v2-beta-get-entities-entity_uuid-responses-response_uuid-structure) and in its accessible data points.
 
 The names, labels, descriptions, constraints and values in the examples below are illustrative.
 
