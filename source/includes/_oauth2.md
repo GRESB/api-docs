@@ -45,12 +45,12 @@ In this page they can grant access to a data partner by selecting the data partn
 ## OAuth flow
 
 <aside class="warning">
-The OAuth flow is <strong>deprecated and no longer available</strong>. This section only describes what it was.
+The OAuth flow is <strong>deprecated</strong>. OAuth tokens stop working after <strong>31 December 2026</strong>. Use an access token instead, as described in <a href="#api-authorization-manage-data-partner-account">Manage data partner account</a>.
 </aside>
 
 The OAuth flow let a data partner ask a user of the GRESB Portal to sign in and approve access for the partner's application. The partner registered an OAuth application in their data partner account, sent the user to an approval screen, and received an access token for the entities that belonged both to that user and to the data partner. That token expired after 2 hours, after which the user had to approve the application again.
 
-This flow can no longer be used. To access the API, create an access token in your data partner account, as described in [Manage data partner account](#api-authorization-manage-data-partner-account), and ask your clients to give your data partner account access to their entities, as described in [Provide access to data partner](#api-authorization-provide-access-to-data-partner).
+To access the API, create an access token in your data partner account, as described in [Manage data partner account](#api-authorization-manage-data-partner-account), and ask your clients to give your data partner account access to their entities, as described in [Provide access to data partner](#api-authorization-provide-access-to-data-partner).
 
 ## View-only UI
 
